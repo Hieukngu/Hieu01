@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi đến Những ae lọ vương</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffebee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #e91e63; font-size: 2rem; }
+        p { color: #555; line-height: 1.6; }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            margin-right: 15px;
+        }
+
+        #noBtn {
+            background-color: #9e9e9e;
+            color: white;
+            position: absolute;
+        }
+
+        /* Hiệu ứng trái tim bay */
+        .heart {
+            position: absolute;
+            color: #e91e63;
+            animation: fly 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <div id="content">
+            <h1>Chào cậu! ❤️</h1>
+            <p>Tớ đã suy nghĩ rất nhiều trước khi gửi cái này... <br> 
+               Tớ biết là cậu rất thích xem phim con heo rồi đập lọ.</p>
+            <p><strong>Cậu hay xem cái này đi nó sẽ giúp cậu lọ có cảm giác.</strong></p>
+            
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">Đồng ý!</button>
+                <button id="noBtn" onmouseover="moveButton()">Không</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm làm cho nút "Không" chạy trốn
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Hàm khi nhấn "Đồng ý"
+        function celebrate() {
+            const box = document.getElementById('mainBox');
+            box.innerHTML = "<h1>Huraaa! 🤣</h1><p>Tớ biết là cậu sẽ đồng ý mà! <br> Đồ dê sồm!</p>";
+            
+            // Tạo hiệu ứng trái tim bay
+            setInterval(createHeart, 100);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '🤣';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
